@@ -1,0 +1,19 @@
+version: '3.9'
+
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    labels:
+      - "mini-cloud.tool.name=Prometheus"
+      - "mini-cloud.tool.description=Monitoring and alerting toolkit."
+      - "mini-cloud.tool.category=Monitoring"
+      - "mini-cloud.tool.port=9090"
+      - "mini-cloud.tool.has_gui=true"
+    volumes:
+      - prometheus_data:/prometheus
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+
+volumes:
+  prometheus_data:

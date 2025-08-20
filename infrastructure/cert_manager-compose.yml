@@ -1,0 +1,12 @@
+version: '3.9'
+
+services:
+  cert-manager:
+    image: quay.io/jetstack/cert-manager-controller:v1.14.4
+    command: ["--v=2"]
+    labels:
+      - "mini-cloud.tool.name=Cert-manager"
+      - "mini-cloud.tool.description=Certificate management controller."
+      - "mini-cloud.tool.category=Security"
+      - "mini-cloud.tool.has_gui=false"
+    # Note: cert-manager is designed for Kubernetes, not Docker Compose. This is for demonstration only.

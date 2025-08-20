@@ -1,0 +1,12 @@
+name: sample-function
+version: 0.0.1
+description: A sample OpenFaaS function for processing transactions
+handler: ./handler
+image: sample-function:latest
+environment:
+  - ENV_VAR_NAME=value
+  - ANOTHER_ENV_VAR=another_value
+annotations:
+  com.openfaas.scale.min: "1"
+  com.openfaas.scale.max: "5"
+  com.openfaas.allow-insecure: "true"

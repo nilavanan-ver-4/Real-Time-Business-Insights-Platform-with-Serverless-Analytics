@@ -1,0 +1,15 @@
+version: '3.9'
+
+services:
+  nginx-ingress:
+    image: nginx/nginx-ingress:edge
+    ports:
+      - "80:80"
+      - "443:443"
+    labels:
+      - "mini-cloud.tool.name=NGINX Ingress"
+      - "mini-cloud.tool.description=Ingress controller for HTTP and HTTPS routing."
+      - "mini-cloud.tool.category=Networking"
+      - "mini-cloud.tool.port=80"
+      - "mini-cloud.tool.has_gui=false"
+    # Note: NGINX Ingress is designed for Kubernetes, not Docker Compose. This is for demonstration

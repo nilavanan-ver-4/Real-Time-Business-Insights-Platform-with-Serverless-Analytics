@@ -1,0 +1,28 @@
+version: '1.0'
+
+stages:
+  - build
+  - test
+  - deploy
+
+build:
+  stage: build
+  script:
+    - echo "Building Docker images..."
+    - docker-compose -f infrastructure/docker/docker-compose.yml build
+
+test:
+  stage: test
+  script:
+    - echo "Running tests for services..."
+    - cd services/ingestion-api && npm install && npm test
+    - cd ../auth && npm install && npm test
+    - cd ../ml-microservice && pip install -r requirements.txt && pytest
+
+deploy:
+  stage: deploy
+  script:
+    - echo "Deploying application..."
+    - docker-compose -f infrastructure/docker/docker-compose.yml up -d
+  only:
+    - main

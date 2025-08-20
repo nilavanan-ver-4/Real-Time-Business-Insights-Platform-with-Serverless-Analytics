@@ -1,0 +1,20 @@
+version: '3.9'
+
+services:
+  cockroachdb:
+    image: cockroachdb/cockroach:latest-v23.1
+    command: start-single-node --insecure
+    ports:
+      - "26257:26257"
+      - "8088:8080"
+    labels:
+      - "mini-cloud.tool.name=CockroachDB"
+      - "mini-cloud.tool.description=Cloud-native, distributed SQL database."
+      - "mini-cloud.tool.category=Storage & Databases"
+      - "mini-cloud.tool.port=8088"
+      - "mini-cloud.tool.has_gui=true"
+    volumes:
+      - cockroachdb_data:/cockroach/cockroach-data
+
+volumes:
+  cockroachdb_data:
